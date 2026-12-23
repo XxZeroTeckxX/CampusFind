@@ -1,5 +1,11 @@
 # CampusFind
 
+[![Demonstração](https://img.shields.io/badge/demonstra%C3%A7%C3%A3o-no%20ar-2ea44f)](https://xxzeroteckxx.github.io/CampusFind/)
+[![Versão](https://img.shields.io/github/v/release/XxZeroTeckxX/CampusFind?label=vers%C3%A3o&color=blue)](https://github.com/XxZeroTeckxX/CampusFind/releases/latest)
+![JavaScript puro](https://img.shields.io/badge/JavaScript-puro-F7DF1E?logo=javascript&logoColor=black)
+![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-nenhuma-brightgreen)
+[![Varredura de segredos](https://github.com/XxZeroTeckxX/CampusFind/actions/workflows/segredos.yml/badge.svg?branch=main)](https://github.com/XxZeroTeckxX/CampusFind/actions/workflows/segredos.yml)
+
 Sistema web de achados e perdidos para faculdades. Reúne em um só mural os objetos perdidos e
 encontrados no campus e aponta quais registros podem ser o mesmo objeto.
 
