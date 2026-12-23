@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CampusFind - sistema acadêmico de achados e perdidos" />
+  <title>CampusFind | Achados e Perdidos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233157d5'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='27' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">CF</div>
+      <div>
+        <h1>CampusFind</h1>
+        <p>Achados e perdidos da faculdade</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="icon-button" type="button" aria-label="Alternar tema">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Projeto acadêmico</span>
+        <h2>Perdeu ou encontrou algo no campus?</h2>
+        <p>Cadastre o item, pesquise ocorrências e encontre possíveis correspondências em poucos segundos.</p>
+      </div>
+      <button class="primary-button" id="openModalBtn" type="button">+ Novo registro</button>
+    </section>
+
+    <section class="stats" aria-label="Resumo">
+      <article class="stat-card"><span>Registros</span><strong id="statTotal">0</strong></article>
+      <article class="stat-card"><span>Perdidos</span><strong id="statLost">0</strong></article>
+      <article class="stat-card"><span>Encontrados</span><strong id="statFound">0</strong></article>
+      <article class="stat-card"><span>Resolvidos</span><strong id="statResolved">0</strong></article>
+    </section>
+
+    <section class="panel controls-panel">
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Pesquisar item, local, categoria..." autocomplete="off" />
+      </div>
+      <select id="statusFilter" aria-label="Filtrar por situação">
+        <option value="todos">Todas as situações</option>
+        <option value="perdido">Perdidos</option>
+        <option value="encontrado">Encontrados</option>
+        <option value="resolvido">Resolvidos</option>
+      </select>
+      <select id="categoryFilter" aria-label="Filtrar por categoria">
+        <option value="todas">Todas as categorias</option>
+        <option>Eletrônicos</option>
+        <option>Documentos</option>
+        <option>Chaves</option>
+        <option>Material acadêmico</option>
+        <option>Vestuário</option>
+        <option>Outros</option>
+      </select>
+      <button id="loadDemoBtn" class="secondary-button" type="button">Carregar demonstração</button>
+    </section>
+
+    <section class="content-grid">
+      <div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Mural</span>
+            <h3>Registros recentes</h3>
+          </div>
+          <span id="resultCount" class="result-count">0 itens</span>
+        </div>
+        <div id="itemsGrid" class="items-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">⌕</div>
+          <h3>Nenhum registro encontrado</h3>
+          <p>Tente alterar os filtros ou crie um novo registro.</p>
+        </div>
+      </div>
+
+      <aside class="panel match-panel">
+        <span class="eyebrow">Assistente de correspondência</span>
+        <h3>Possíveis combinações</h3>
+        <p class="muted">O sistema compara categoria, nome, descrição e local para destacar itens perdidos e encontrados que podem ser o mesmo objeto.</p>
+        <div id="matchesList" class="matches-list"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>CampusFind • Projeto acadêmico de Luiz Henrique Egiert</p>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Cadastro rápido</span>
+          <h3 id="modalTitle">Novo registro</h3>
+        </div>
+        <button class="icon-button" data-close-modal type="button" aria-label="Fechar">×</button>
+      </div>
+
+      <form id="itemForm">
+        <div class="segmented-control" role="group" aria-label="Tipo do registro">
+          <label><input type="radio" name="type" value="perdido" checked /><span>Perdi um item</span></label>
+          <label><input type="radio" name="type" value="encontrado" /><span>Encontrei um item</span></label>
+        </div>
+
+        <div class="form-grid">
+          <label>Nome do item<input name="title" required maxlength="60" placeholder="Ex.: Calculadora científica" /></label>
+          <label>Categoria<select name="category" required>
+            <option value="">Selecione</option>
+            <option>Eletrônicos</option><option>Documentos</option><option>Chaves</option>
+            <option>Material acadêmico</option><option>Vestuário</option><option>Outros</option>
+          </select></label>
+          <label>Local<input name="location" required maxlength="80" placeholder="Ex.: Laboratório de Física" /></label>
+          <label>Data<input name="date" type="date" required /></label>
+        </div>
+
+        <label>Descrição<textarea name="description" rows="4" required maxlength="240" placeholder="Cor, marca, características que ajudem na identificação..."></textarea></label>
+        <label>Contato<input name="contact" required maxlength="100" placeholder="E-mail, WhatsApp ou identificação para contato" /></label>
+
+        <div class="form-actions">
+          <button class="secondary-button" data-close-modal type="button">Cancelar</button>
+          <button class="primary-button" type="submit">Salvar registro</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
